@@ -1,0 +1,161 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+/* fixed background that also works on phones */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("pexels-sawon-mahfuz-390172260-20341535.jpg") center / cover no-repeat;
+}
+img{
+    max-width: 100%;
+}
+nav{
+    border-radius: 10px 10px 0 0;
+    background-color: rgba(52, 50, 50, 0.479);
+}
+#navbutton{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    padding: 8px 10px;
+    align-items: center;
+}
+.navlink{
+    border-radius: 10px;
+    padding: 6px 12px;
+    background: #46a8b990;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+}
+.navlink.left{ justify-self: start; }
+.navlink.right{ justify-self: end; }
+.navcenter{
+    color: #2499aedb;
+    border-radius: 10px;
+    background-color: rgba(240, 248, 255, 0.553);
+    padding: 0 12px;
+    text-align: center;
+}
+.navcenter h1{
+    margin: 0;
+    font-size: clamp(1.4rem, 4vw, 2.5rem);
+}
+#mainbox{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.subbox{
+    background-color: rgba(52, 50, 50, 0.479);
+    color: aliceblue;
+}
+#subbox1{
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+}
+#subox1-1,
+#subox1-2{
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 20px;
+}
+#subox1-1{
+    background-color: rgba(86, 87, 88, 0.325);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+#subbox1-1-a img{
+    height: 100px;
+    object-fit: contain;
+}
+#subbox1-1-b{
+    border-radius: 10px;
+    background-color: rgba(247, 250, 253, 0.8);
+    color: #102a33;
+    padding: 15px;
+}
+#subox1-2{
+    background-color: aliceblue;
+    height: 380px;
+    overflow: hidden;
+}
+#img1-2{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% top;
+}
+#subbox2{
+    padding: 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+.one{
+    width: min(18rem, 100%);
+}
+.one .card{
+    height: 100%;
+}
+.one .card-img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+#subbox3{
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+#subbox3-a{
+    width: min(80%, 900px);
+}
+#subbox3-a ul{
+    padding-left: 1.2rem;
+}
+#subbox3-a h1{
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+footer{
+    height: clamp(100px, 25vw, 300px);
+    background-color: rgb(0, 9, 9);
+}
+
+/* tablets and phones */
+@media (max-width: 768px){
+    #subbox1{ flex-direction: column; }
+    #subox1-1,
+    #subox1-2{ flex: none; width: 100%; }
+    #subox1-2{ height: clamp(240px, 60vw, 420px); }
+    #subbox3-a{ width: 92%; }
+}
+/* phones: title on top, two buttons below */
+@media (max-width: 600px){
+    #navbutton{ grid-template-columns: 1fr 1fr; }
+    .navcenter{ grid-column: 1 / -1; grid-row: 1; }
+    .navlink{
+        justify-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        font-size: 0.9rem;
+    }
+}
